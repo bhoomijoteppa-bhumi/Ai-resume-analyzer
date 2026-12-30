@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Project — AI Resume Analyzer | VTU Belagavi</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #fefae8 0%, #f4f8ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 28px;
+      color: #0f172a;
+    }
+
+    .cover-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 760px;
+      width: 100%;
+    }
+
+    .poster-frame {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+      border: 1px solid #e5d8a8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster-img {
+      display: block;
+      max-height: 82vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .enter-btn:hover {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(29, 78, 216, 0.35);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .poster-frame {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .poster-img {
+        max-height: 98vh;
+      }
+      .enter-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cover-wrapper">
+    <div class="poster-frame">
+      <img
+        src="{{ url_for('static', filename='images/cover_page.jpg') }}"
+        alt="Visvesvaraya Technological University Belagavi — Mini Project on AI Resume Analyzer by Bhoomika, Akshata, Ankita under Dr. Dayanand, Department of Computer Science and Engineering, Guru Nanak Dev Engineering College"
+        class="poster-img"
+      >
+    </div>
+
+    <a href="/analyzer" class="enter-btn">
+      <span>Enter AI Resume Analyzer</span>
+      <span aria-hidden="true">&#8594;</span>
+    </a>
+  </main>
+</body>
+</html>

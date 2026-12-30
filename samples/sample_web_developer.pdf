@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2832 >>
+stream
+BT
+/F2 11 Tf 1 0 0 1 48 752 Tm (AARAV SHARMA) Tj
+/F1 10 Tf 1 0 0 1 48 737.5 Tm (Frontend & Web Developer | Belagavi, India) Tj
+/F1 10 Tf 1 0 0 1 48 723.0 Tm (Email: aarav.sharma@example.com | Phone: +91 98765 43210) Tj
+/F1 10 Tf 1 0 0 1 48 708.5 Tm (GitHub: github.com/aaravsharma | LinkedIn: linkedin.com/in/aaravsharma) Tj
+/F2 11 Tf 1 0 0 1 48 679.5 Tm (SUMMARY) Tj
+/F1 10 Tf 1 0 0 1 48 665.0 Tm (Detail-oriented Computer Science undergraduate passionate about building responsive,) Tj
+/F1 10 Tf 1 0 0 1 48 650.5 Tm (accessible web applications using HTML5, CSS3, JavaScript, React, and Python Flask.) Tj
+/F2 11 Tf 1 0 0 1 48 621.5 Tm (TECHNICAL SKILLS) Tj
+/F1 10 Tf 1 0 0 1 48 607.0 Tm (Frontend: HTML5, CSS3, JavaScript \(ES6+\), React.js, Tailwind CSS, Bootstrap, Responsive) Tj
+/F1 10 Tf 1 0 0 1 48 592.5 Tm (Design, Figma) Tj
+/F1 10 Tf 1 0 0 1 48 578.0 Tm (Backend & Database: Python, Flask, REST API, SQL, MySQL) Tj
+/F1 10 Tf 1 0 0 1 48 563.5 Tm (Tools: Git, GitHub, VS Code, Chrome DevTools) Tj
+/F2 11 Tf 1 0 0 1 48 534.5 Tm (EDUCATION) Tj
+/F1 10 Tf 1 0 0 1 48 520.0 Tm (Bachelor of Engineering \(B.E.\) in Computer Science & Engineering) Tj
+/F1 10 Tf 1 0 0 1 48 505.5 Tm (Visvesvaraya Technological University | 2022 - 2026 | CGPA: 8.7 / 10) Tj
+/F2 11 Tf 1 0 0 1 48 476.5 Tm (EXPERIENCE) Tj
+/F1 10 Tf 1 0 0 1 48 462.0 Tm (Web Development Intern - BrightPixel Digital Solutions \(May 2025 - Aug 2025\)) Tj
+/F1 10 Tf 1 0 0 1 48 447.5 Tm (- Developed 12+ responsive landing pages and reusable React UI components, improving) Tj
+/F1 10 Tf 1 0 0 1 48 433.0 Tm (mobile Lighthouse performance by 28%.) Tj
+/F1 10 Tf 1 0 0 1 48 418.5 Tm (- Integrated REST API endpoints for user authentication and dynamic product filtering.) Tj
+/F1 10 Tf 1 0 0 1 48 404.0 Tm (- Collaborated with designers in Figma and managed codebase versions via Git and GitHub.) Tj
+/F2 11 Tf 1 0 0 1 48 375.0 Tm (PROJECTS) Tj
+/F1 10 Tf 1 0 0 1 48 360.5 Tm (1. Smart Campus Portal \(React, Flask, SQL\)) Tj
+/F1 10 Tf 1 0 0 1 48 346.0 Tm (- Built a full-stack student event and attendance portal serving 450+ students during) Tj
+/F1 10 Tf 1 0 0 1 48 331.5 Tm (college tech fest.) Tj
+/F1 10 Tf 1 0 0 1 48 317.0 Tm (- Reduced manual event registration time by 60% using automated form validation and SQL) Tj
+/F1 10 Tf 1 0 0 1 48 302.5 Tm (reporting.) Tj
+/F1 10 Tf 1 0 0 1 48 273.5 Tm (2. Weather & Air Quality Dashboard \(HTML, CSS, JavaScript, REST API\)) Tj
+/F1 10 Tf 1 0 0 1 48 259.0 Tm (- Designed an interactive live weather web app with responsive grid layout and 5-day) Tj
+/F1 10 Tf 1 0 0 1 48 244.5 Tm (forecast charts.) Tj
+/F2 11 Tf 1 0 0 1 48 215.5 Tm (CERTIFICATIONS) Tj
+/F1 10 Tf 1 0 0 1 48 201.0 Tm (- Meta Front-End Developer Certificate \(2025\)) Tj
+/F1 10 Tf 1 0 0 1 48 186.5 Tm (- Responsive Web Design Certification - freeCodeCamp \(2024\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3280
+%%EOF

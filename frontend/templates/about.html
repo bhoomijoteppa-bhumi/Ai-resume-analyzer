@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block title %}About Project | AI Resume Analyzer Using AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-kicker">Computer Science &amp; Engineering Mini Project</span>
+    <h1>About <span class="text-gradient">AI Resume Analyzer Using AI</span></h1>
+    <p class="page-lead">
+      An intelligent full-stack web application designed to help students, freshers,
+      and job seekers evaluate how closely their PDF resumes match real industry
+      job roles using NLP and Machine Learning.
+    </p>
+  </div>
+</section>
+
+<!-- Problem & Objective -->
+<section class="section">
+  <div class="container two-col-grid">
+    <article class="info-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h2>Problem Statement</h2>
+      <p>
+        Many computer science students submit generic resumes without knowing whether
+        their document highlights the core skills recruiters and Applicant Tracking
+        Systems (ATS) search for. Manually comparing a resume line-by-line against
+        every job role is slow, subjective, and error-prone.
+      </p>
+    </article>
+
+    <article class="info-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2>Project Objective</h2>
+      <p>
+        To design and implement an automated, transparent web tool that extracts
+        real text from uploaded PDF resumes, identifies technical skills via NLP,
+        computes a genuine TF-IDF cosine similarity score, displays matched vs.
+        missing skills, and suggests prioritized improvements &mdash; backed by SQLite.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- System Architecture Flowchart -->
+<section class="section section-tinted">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">End-to-End Pipeline</span>
+      <h2>System Architecture</h2>
+      <p>Clean separation between frontend UI, Flask REST API, NLP/ML engine, and SQLite storage.</p>
+    </div>
+
+    <div class="arch-flow">
+      <div class="arch-node">
+        <strong>1. Web Frontend</strong>
+        <span>HTML, CSS &amp; JavaScript</span>
+        <small>PDF upload &amp; role selection</small>
+      </div>
+      <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+      <div class="arch-node">
+        <strong>2. Flask Backend</strong>
+        <span>Python REST API</span>
+        <small>Validation &amp; error handling</small>
+      </div>
+      <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+      <div class="arch-node">
+        <strong>3. PDF Extractor</strong>
+        <span>PyPDF2 / PyMuPDF</span>
+        <small>Multi-page text extraction</small>
+      </div>
+      <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+      <div class="arch-node">
+        <strong>4. AI / NLP Engine</strong>
+        <span>spaCy &amp; Scikit-learn</span>
+        <small>Skill NER &amp; TF-IDF matching</small>
+      </div>
+      <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+      <div class="arch-node">
+        <strong>5. SQLite &amp; UI</strong>
+        <span>Persistent Storage</span>
+        <small>Dashboard &amp; history log</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technology Stack -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Technologies Used</span>
+      <h2>Application Technology Stack</h2>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="tech-badge">Frontend</span>
+        <h3>HTML, CSS &amp; JavaScript</h3>
+        <p>Responsive white and light-blue interface with drag-and-drop uploads, SVG match circle, interactive dashboard, and mobile drawer.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-badge">Backend</span>
+        <h3>Python Flask</h3>
+        <p>Serves all 4 website pages and REST API routes with file validation, error handling for invalid PDFs, and automatic temp-file cleanup.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-badge">Extraction</span>
+        <h3>PyPDF2 &amp; PyMuPDF</h3>
+        <p>Reads selectable text across multi-page PDFs and cleanly detects empty, corrupted, password-protected, or scanned image-only PDFs.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-badge">NLP</span>
+        <h3>spaCy &amp; Skill Catalog</h3>
+        <p>Tokenization, stopword cleanup, optional named entity recognition, and boundary-safe detection for {{ skills_count }}+ skills including C, C++, Java, and Python.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-badge">ML Scoring</span>
+        <h3>Scikit-learn TF-IDF</h3>
+        <p>Unigram &amp; bigram TF-IDF vectorization with L2-normalized cosine similarity to compare resume text against job role descriptions.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tech-badge">Database</span>
+        <h3>SQLite</h3>
+        <p>Lightweight embedded relational database storing analyzed resume history, match scores, and Contact page submissions.</p>
+      </div>
+    </div>
+
+    <div class="runtime-panel">
+      <h3>Active Runtime Engines (Live Environment Check)</h3>
+      <div class="runtime-grid">
+        <div>
+          <span>PDF Extractor</span>
+          <strong>{{ engines.pdf_extractor }}</strong>
+        </div>
+        <div>
+          <span>NLP Engine</span>
+          <strong>{{ engines.nlp_engine }}</strong>
+        </div>
+        <div>
+          <span>Similarity Engine</span>
+          <strong>{{ engines.similarity_engine }}</strong>
+        </div>
+        <div>
+          <span>Saved Analyses</span>
+          <strong>{{ stats.total_analyses }} records in SQLite</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transparent Scoring Formula -->
+<section class="section section-tinted">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">No Black-Box Guessing</span>
+      <h2>Transparent Match Percentage Formula</h2>
+    </div>
+
+    <div class="weights-grid">
+      <div class="weight-card">
+        <strong>50%</strong>
+        <h3>Required Skills</h3>
+        <p>Fraction of core target-role skills genuinely found in the extracted PDF text.</p>
+      </div>
+      <div class="weight-card">
+        <strong>25%</strong>
+        <h3>TF-IDF Similarity</h3>
+        <p>Cosine similarity between preprocessed resume n-grams and the job role profile.</p>
+      </div>
+      <div class="weight-card">
+        <strong>15%</strong>
+        <h3>Preferred Skills</h3>
+        <p>Bonus points for additional industry-relevant tools, cloud, and frameworks.</p>
+      </div>
+      <div class="weight-card">
+        <strong>10%</strong>
+        <h3>Resume Quality</h3>
+        <p>Contact links, education, projects/experience, word count, action verbs, and metrics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Project Team / Academic Info -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Academic Details</span>
+      <h2>Department &amp; Project Team</h2>
+      <p>Visvesvaraya Technological University (VTU), Belagavi &bull; Guru Nanak Dev Engineering College</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">B</div>
+        <h3>Bhoomika</h3>
+        <span>Team Member &bull; CSE</span>
+      </div>
+      <div class="team-card">
+        <div class="avatar">A</div>
+        <h3>Akshata</h3>
+        <span>Team Member &bull; CSE</span>
+      </div>
+      <div class="team-card">
+        <div class="avatar">A</div>
+        <h3>Ankita</h3>
+        <span>Team Member &bull; CSE</span>
+      </div>
+      <div class="team-card guide">
+        <div class="avatar">D</div>
+        <h3>Dr. Dayanand</h3>
+        <span>Project Guide &bull; Dept. of CSE</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

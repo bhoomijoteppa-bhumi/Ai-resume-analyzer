@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Result — ResumeIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/analyzer" class="brand">
+        <span class="brand-icon" aria-hidden="true">AI</span>
+        <span>ResumeIQ</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/analyzer" class="btn btn-primary btn-sm">Analyze Another Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-section">
+    <div class="container">
+      {% if error %}
+      <div class="dashboard-shell">
+        <div class="alert alert-danger" role="alert">
+          <span>{{ error }}</span>
+        </div>
+        <a href="/analyzer" class="btn btn-primary">Return to Resume Analyzer</a>
+      </div>
+      {% elif analysis %}
+      <div class="dashboard-shell">
+        <div class="dashboard-topbar">
+          <div>
+            <h1 style="margin:0;color:var(--navy);font-size:1.6rem;">{{ analysis.role }} Analysis</h1>
+            <p style="margin:4px 0 0;color:var(--text-muted);">{{ analysis.role_summary }}</p>
+            <div class="dash-meta">
+              <span class="meta-tag">File: {{ analysis.metrics.filename }}</span>
+              <span class="meta-tag">Verdict: {{ analysis.verdict }}</span>
+              <span class="meta-tag">Cosine Similarity: {{ analysis.score_breakdown.raw_cosine_similarity }}</span>
+            </div>
+          </div>
+          <div class="dash-actions">
+            <button type="button" onclick="window.print()" class="btn btn-soft btn-sm">Print Report</button>
+            <a href="/analyzer" class="btn btn-primary btn-sm">Back to Analyzer</a>
+          </div>
+        </div>
+
+        <div class="dash-hero-grid">
+          <div class="score-card">
+            <div class="score-value">{{ analysis.overall_score }}%</div>
+            <div class="verdict-pill" style="margin-top:10px;">{{ analysis.verdict }}</div>
+            <p class="score-card-sub">Overall Match Score</p>
+          </div>
+          <div class="breakdown-card">
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <span>Core Matched</span>
+                <strong>{{ analysis.skills.matched_required|length }}</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Core Missing</span>
+                <strong>{{ analysis.skills.missing_required|length }}</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Experience Level</span>
+                <strong>{{ analysis.experience.level }}</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Word Count</span>
+                <strong>{{ analysis.metrics.word_count }}</strong>
+              </div>
+            </div>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+              Required Skills: {{ analysis.score_breakdown.required_skills_score }}% •
+              TF-IDF Semantic: {{ analysis.score_breakdown.semantic_similarity_score }}% •
+              Bonus Skills: {{ analysis.score_breakdown.preferred_skills_score }}% •
+              Completeness: {{ analysis.score_breakdown.completeness_score }}%
+            </p>
+          </div>
+        </div>
+
+        <div class="dash-content-grid">
+          <div class="panel-card">
+            <h3>Matched &amp; Missing Skills</h3>
+            <div class="pill-group-title">Matched Core Skills</div>
+            <div class="pill-list">
+              {% for s in analysis.skills.matched_required %}
+              <span class="skill-pill pill-matched">{{ s }}</span>
+              {% else %}
+              <span class="meta-tag">None matched</span>
+              {% endfor %}
+            </div>
+            <div class="pill-group-title">Missing Core Skills</div>
+            <div class="pill-list">
+              {% for s in analysis.skills.missing_required %}
+              <span class="skill-pill pill-missing">{{ s }}</span>
+              {% else %}
+              <span class="meta-tag">All core skills matched!</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Improvement Suggestions</h3>
+            <div class="suggestions-list">
+              {% for sug in analysis.suggestions %}
+              <div class="suggestion-card {{ sug.priority }}">
+                <div class="suggestion-head">
+                  <strong>{{ sug.title }}</strong>
+                  <span class="priority-tag {{ sug.priority }}">{{ sug.priority }}</span>
+                </div>
+                <p>{{ sug.detail }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

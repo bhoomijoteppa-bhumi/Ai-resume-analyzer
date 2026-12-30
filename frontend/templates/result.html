@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result | AI Resume Analyzer Using AI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% if error %}
+      <div class="card result-error-card">
+        <div class="error-icon-circle" aria-hidden="true">!</div>
+        <h1>Unable to Analyze Resume</h1>
+        <p>{{ error }}</p>
+        <div class="hero-cta center-cta">
+          <a href="{{ url_for('analyzer_page') }}" class="btn btn-primary btn-lg">Back to Resume Analyzer</a>
+          <a href="{{ url_for('home') }}" class="btn btn-outline btn-lg">Go Home</a>
+        </div>
+      </div>
+    {% elif analysis %}
+      <div class="dashboard-shell">
+        <div class="dashboard-topbar">
+          <div>
+            <span class="section-kicker">Server-Rendered Report</span>
+            <h1 class="dash-title">{{ analysis.target_role }}</h1>
+            <p class="dash-summary">{{ analysis.target_summary }}</p>
+            <div class="dash-meta">
+              <span class="meta-tag">{{ analysis.meta.filename }}</span>
+              <span class="meta-tag">{{ analysis.meta.source_type }}</span>
+              <span class="meta-tag">Cosine: {{ analysis.breakdown.raw_cosine_similarity }}</span>
+            </div>
+          </div>
+          <div class="dash-actions no-print">
+            <button type="button" onclick="window.print()" class="btn btn-soft btn-sm">Print Report</button>
+            <a href="{{ url_for('analyzer_page') }}" class="btn btn-primary btn-sm">Analyze Another</a>
+          </div>
+        </div>
+
+        <div class="dash-hero-grid">
+          <div class="score-card level-{{ analysis.verdict_level }}">
+            <div class="fallback-score-circle">
+              <strong>{{ analysis.match_score }}%</strong>
+              <span>Match Score</span>
+            </div>
+            <div class="verdict-pill level-{{ analysis.verdict_level }}">{{ analysis.verdict }}</div>
+          </div>
+
+          <div class="breakdown-card">
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <span>Core Matched</span>
+                <strong>{{ analysis.matched_required_skills|length }} / {{ analysis.required_skills|length }}</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Missing Core</span>
+                <strong>{{ analysis.missing_required_skills|length }}</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Total Skills</span>
+                <strong>{{ analysis.detected_skills|length }}</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Word Count</span>
+                <strong>{{ analysis.word_count }}</strong>
+              </div>
+            </div>
+
+            <div class="breakdown-bars">
+              <div class="bar-item">
+                <div class="bar-item-head"><span>Required Skills (50%)</span><span>{{ analysis.breakdown.required_skills_score }}%</span></div>
+                <div class="bar-track"><div class="bar-fill bar-blue" style="width: {{ analysis.breakdown.required_skills_score }}%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-item-head"><span>TF-IDF Similarity (25%)</span><span>{{ analysis.breakdown.semantic_similarity_score }}%</span></div>
+                <div class="bar-track"><div class="bar-fill bar-sky" style="width: {{ analysis.breakdown.semantic_similarity_score }}%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-item-head"><span>Preferred Skills (15%)</span><span>{{ analysis.breakdown.preferred_skills_score }}%</span></div>
+                <div class="bar-track"><div class="bar-fill bar-indigo" style="width: {{ analysis.breakdown.preferred_skills_score }}%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-item-head"><span>Resume Quality (10%)</span><span>{{ analysis.breakdown.quality_score }}%</span></div>
+                <div class="bar-track"><div class="bar-fill bar-emerald" style="width: {{ analysis.breakdown.quality_score }}%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="dash-panel">
+            <h3>Matched Skills</h3>
+            <div class="badge-cloud">
+              {% for s in analysis.matched_required_skills %}
+              <span class="chip chip-emerald">{{ s }}</span>
+              {% else %}
+              <span class="muted-note">No required skills matched yet.</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="dash-panel">
+            <h3>Missing Skills</h3>
+            <div class="badge-cloud">
+              {% for s in analysis.missing_required_skills %}
+              <span class="chip chip-red">{{ s }}</span>
+              {% else %}
+              <span class="chip chip-emerald">All core skills covered!</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <h3>Suggestions to Improve Your Resume</h3>
+          <div class="suggestions-grid">
+            {% for tip in analysis.suggestions %}
+            <div class="suggestion-card priority-{{ tip.priority }}">
+              <span class="priority-tag">{{ tip.priority|upper }} PRIORITY</span>
+              <h4>{{ tip.title }}</h4>
+              <p>{{ tip.detail }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

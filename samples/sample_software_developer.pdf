@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2661 >>
+stream
+BT
+/F2 11 Tf 1 0 0 1 48 752 Tm (KARTHIK REDDY) Tj
+/F1 10 Tf 1 0 0 1 48 737.5 Tm (Software Developer | Hyderabad, India) Tj
+/F1 10 Tf 1 0 0 1 48 723.0 Tm (Email: karthik.reddy@example.com | Phone: +91 90000 12345) Tj
+/F1 10 Tf 1 0 0 1 48 708.5 Tm (GitHub: github.com/karthikreddy | LinkedIn: linkedin.com/in/karthikreddy) Tj
+/F2 11 Tf 1 0 0 1 48 679.5 Tm (SUMMARY) Tj
+/F1 10 Tf 1 0 0 1 48 665.0 Tm (Computer Science & Engineering graduate with strong foundations in C, C++, Java, Python,) Tj
+/F1 10 Tf 1 0 0 1 48 650.5 Tm (Data Structures, Algorithms, OOP, and relational database design.) Tj
+/F2 11 Tf 1 0 0 1 48 621.5 Tm (TECHNICAL SKILLS) Tj
+/F1 10 Tf 1 0 0 1 48 607.0 Tm (Languages: C, C++, Java, Python, SQL, JavaScript) Tj
+/F1 10 Tf 1 0 0 1 48 592.5 Tm (Core CS: Data Structures, Algorithms, OOP, DBMS, Operating Systems, System Design) Tj
+/F1 10 Tf 1 0 0 1 48 578.0 Tm (Frameworks & Tools: Spring Boot, REST API, MySQL, Linux, Git, GitHub, Docker, Testing) Tj
+/F1 10 Tf 1 0 0 1 48 563.5 Tm (\(JUnit\)) Tj
+/F2 11 Tf 1 0 0 1 48 534.5 Tm (EDUCATION) Tj
+/F1 10 Tf 1 0 0 1 48 520.0 Tm (Bachelor of Engineering \(B.E.\) in Computer Science & Engineering) Tj
+/F1 10 Tf 1 0 0 1 48 505.5 Tm (Guru Nanak Dev Engineering College, Bidar \(VTU\) | 2022 - 2026 | CGPA: 8.8 / 10) Tj
+/F2 11 Tf 1 0 0 1 48 476.5 Tm (EXPERIENCE) Tj
+/F1 10 Tf 1 0 0 1 48 462.0 Tm (Software Developer Intern - CloudBridge Systems \(Jun 2025 - Dec 2025\)) Tj
+/F1 10 Tf 1 0 0 1 48 447.5 Tm (- Developed scalable backend modules in Java \(Spring Boot\) and Python handling 10,000+) Tj
+/F1 10 Tf 1 0 0 1 48 433.0 Tm (daily API requests.) Tj
+/F1 10 Tf 1 0 0 1 48 418.5 Tm (- Optimized C++ data processing routines and SQL queries, reducing average latency by) Tj
+/F1 10 Tf 1 0 0 1 48 404.0 Tm (32%.) Tj
+/F1 10 Tf 1 0 0 1 48 389.5 Tm (- Collaborated in an Agile Scrum team using Git, automated testing, and Linux deployment) Tj
+/F1 10 Tf 1 0 0 1 48 375.0 Tm (pipelines.) Tj
+/F2 11 Tf 1 0 0 1 48 346.0 Tm (PROJECTS) Tj
+/F1 10 Tf 1 0 0 1 48 331.5 Tm (1. Student Academic ERP Backend \(Java, Spring Boot, MySQL, REST API\)) Tj
+/F1 10 Tf 1 0 0 1 48 317.0 Tm (- Engineered role-based attendance, grading, and reporting services supporting 1,200+) Tj
+/F1 10 Tf 1 0 0 1 48 302.5 Tm (users.) Tj
+/F1 10 Tf 1 0 0 1 48 288.0 Tm (2. Fast Graph Route Planner \(C, C++, Data Structures, Algorithms\)) Tj
+/F1 10 Tf 1 0 0 1 48 273.5 Tm (- Implemented Dijkstra and A* shortest-path solvers with unit tests reducing runtime by) Tj
+/F1 10 Tf 1 0 0 1 48 259.0 Tm (40%.) Tj
+/F2 11 Tf 1 0 0 1 48 230.0 Tm (CERTIFICATIONS) Tj
+/F1 10 Tf 1 0 0 1 48 215.5 Tm (- Oracle Certified Associate, Java SE Programmer \(2025\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3109
+%%EOF

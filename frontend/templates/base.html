@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Resume Analyzer Using AI{% endblock %}</title>
+  <meta name="description" content="AI Resume Analyzer Using AI — Upload your PDF resume, extract skills with NLP, compare against top tech job roles, and view a real matching score dashboard.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">AI Resume Analyzer</span>
+          <span class="brand-sub">USING AI &bull; CSE MINI PROJECT</span>
+        </span>
+      </a>
+
+      <nav id="navLinks" class="nav-links" aria-label="Primary Navigation">
+        <a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('analyzer_page') }}" class="nav-link {% if active_page == 'analyzer' %}active{% endif %}">Resume Analyzer</a>
+        <a href="{{ url_for('about_page') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About Project</a>
+        <a href="{{ url_for('contact_page') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('analyzer_page') }}" class="btn btn-primary btn-sm nav-cta">Analyze Resume</a>
+        <button type="button" id="mobileMenuBtn" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </span>
+          <span class="brand-title">AI Resume Analyzer Using AI</span>
+        </div>
+        <p class="footer-desc">
+          A Computer Science &amp; Engineering mini project powered by Python Flask,
+          PyPDF2/PyMuPDF, spaCy, Scikit-learn TF-IDF similarity, and SQLite.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('analyzer_page') }}">Resume Analyzer</a></li>
+          <li><a href="{{ url_for('about_page') }}">About Project</a></li>
+          <li><a href="{{ url_for('contact_page') }}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Supported Job Roles</h4>
+        <ul>
+          <li><a href="{{ url_for('analyzer_page', role='Web Developer') }}">Web Developer</a></li>
+          <li><a href="{{ url_for('analyzer_page', role='Python Developer') }}">Python Developer</a></li>
+          <li><a href="{{ url_for('analyzer_page', role='Data Analyst') }}">Data Analyst</a></li>
+          <li><a href="{{ url_for('analyzer_page', role='AI/ML Engineer') }}">AI/ML Engineer</a></li>
+          <li><a href="{{ url_for('analyzer_page', role='Software Developer') }}">Software Developer</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tech Stack</h4>
+        <div class="footer-pills">
+          <span>Flask</span>
+          <span>PyPDF2</span>
+          <span>spaCy</span>
+          <span>Scikit-learn</span>
+          <span>SQLite</span>
+          <span>HTML/CSS/JS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 AI Resume Analyzer Using AI &mdash; Dept. of Computer Science &amp; Engineering</span>
+        <span>Built for transparent, real-time PDF resume analysis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

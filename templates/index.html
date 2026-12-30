@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeIQ — AI Resume Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+            <line x1="9" y1="11" x2="11" y2="11"/>
+          </svg>
+        </span>
+        <span>ResumeIQ</span>
+        <span class="brand-tag">AI Project</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#analyzer">Analyzer</a>
+        <a href="#samples">Sample Resumes</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#roles">Job Roles</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="heroDemoBtn" class="btn btn-soft btn-sm">Run Live Demo</button>
+        <a href="#analyzer" class="btn btn-primary btn-sm">Upload PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Upload Analyzer -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span>NLP + TF-IDF Resume Intelligence</span>
+          </div>
+          <h1>Evaluate Your Resume with <span>AI Precision</span></h1>
+          <p class="hero-subtitle">
+            Upload your PDF resume to extract technical skills, detect education and experience,
+            calculate your job matching score, spot missing skills, and receive actionable improvements in seconds.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#analyzer" class="btn btn-primary btn-lg">Analyze My Resume</a>
+            <a href="#samples" class="btn btn-outline btn-lg">Try Sample Demos</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>{{ roles|length }} Roles</strong>
+              <span>Industry Skill Matrices</span>
+            </div>
+            <div class="hero-stat">
+              <strong>50+ Skills</strong>
+              <span>Categorized NLP Parser</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Instant</strong>
+              <span>TF-IDF + Gap Dashboard</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload & Analysis Card -->
+        <div id="analyzer" class="analyzer-card">
+          <div class="card-head">
+            <div>
+              <h2>Resume Analyzer</h2>
+              <p>Upload a PDF resume and choose a target role or custom JD.</p>
+            </div>
+          </div>
+
+          <div id="formAlert" class="alert alert-danger hidden" role="alert">
+            <span id="formAlertText"></span>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Target Mode">
+            <button type="button" class="mode-btn active" data-mode="preset">Target Job Role</button>
+            <button type="button" class="mode-btn" data-mode="custom">Custom Job Description</button>
+          </div>
+
+          <form id="resumeForm" action="/analyze" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+              <label class="form-label" for="resumeInput">
+                <span>Upload Resume (PDF)</span>
+                <small>Max 5 MB • Text-based PDF</small>
+              </label>
+
+              <div id="dropzone" class="dropzone">
+                <input type="file" id="resumeInput" name="resume" accept=".pdf">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <div class="dropzone-title">Drag &amp; drop your PDF here, or click to browse</div>
+                <div class="dropzone-sub">Extracts skills, education, projects &amp; experience locally</div>
+              </div>
+
+              <div id="fileChip" class="file-chip hidden">
+                <span class="file-chip-name" id="fileChipName">resume.pdf</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span id="fileChipSize" style="color:var(--text-muted);font-size:0.78rem;">0 KB</span>
+                  <button type="button" id="removeFileBtn" class="file-remove-btn">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="presetRoleGroup" class="form-group">
+              <label class="form-label" for="roleSelect">
+                <span>Select Target Job Role</span>
+              </label>
+              <select id="roleSelect" name="role" class="form-select" required>
+                <option value="">-- Choose Target Job Role --</option>
+                {% for role_name, info in roles.items() %}
+                <option value="{{ role_name }}">{{ role_name }} ({{ info.category }})</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div id="rolePreview" class="role-preview hidden">
+              <div id="rolePreviewTitle" class="role-preview-title"></div>
+              <div id="rolePreviewPills" class="role-preview-pills"></div>
+            </div>
+
+            <div id="customJdGroup" class="form-group hidden">
+              <label class="form-label" for="customJdInput">
+                <span>Paste Job Description</span>
+                <small>AI extracts required skills automatically</small>
+              </label>
+              <textarea id="customJdInput" name="custom_jd" class="form-textarea" placeholder="Paste any job posting here (e.g., Looking for a Python &amp; Flask developer with SQL, REST API, Docker, and Git experience)..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-lg btn-block">
+              <span id="submitSpinner" class="spinner hidden" aria-hidden="true"></span>
+              <span id="submitBtnText">Analyze Resume</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analysis Results Dashboard (Revealed dynamically) -->
+    <section id="dashboard-section" class="dashboard-section hidden" aria-live="polite">
+      <div class="container">
+        <div class="dashboard-shell">
+          <div class="dashboard-topbar">
+            <div>
+              <h2 id="dashRoleTitle" style="margin:0;color:var(--navy);font-size:1.55rem;">Analysis Dashboard</h2>
+              <p id="dashRoleSummary" style="margin:4px 0 0;color:var(--text-muted);font-size:0.92rem;"></p>
+              <div class="dash-meta">
+                <span id="dashFileTag" class="meta-tag"></span>
+                <span id="dashSourceTag" class="meta-tag"></span>
+                <span id="dashCosineTag" class="meta-tag"></span>
+              </div>
+            </div>
+
+            <div class="dash-actions">
+              <button type="button" id="copySuggestionsBtn" class="btn btn-outline btn-sm">Copy Suggestions</button>
+              <button type="button" id="downloadJsonBtn" class="btn btn-outline btn-sm">Export JSON</button>
+              <button type="button" id="printReportBtn" class="btn btn-soft btn-sm">Print Report</button>
+              <button type="button" id="analyzeAnotherBtn" class="btn btn-primary btn-sm">Analyze Another</button>
+            </div>
+          </div>
+
+          <!-- Score Ring + Breakdown -->
+          <div class="dash-hero-grid">
+            <div class="score-card">
+              <div class="score-ring-wrap">
+                <svg class="score-ring-svg" viewBox="0 0 152 152" aria-hidden="true">
+                  <circle class="score-ring-bg" cx="76" cy="76" r="64"></circle>
+                  <circle id="scoreRingProgress" class="score-ring-progress" cx="76" cy="76" r="64"></circle>
+                </svg>
+                <div class="score-ring-center">
+                  <span id="dashScoreValue" class="score-value">0%</span>
+                  <span class="score-label">Match Score</span>
+                </div>
+              </div>
+              <div id="dashVerdict" class="verdict-pill">Evaluating</div>
+              <p class="score-card-sub">Weighted NLP + Skill Gap Score</p>
+            </div>
+
+            <div class="breakdown-card">
+              <div class="kpi-strip">
+                <div class="kpi-box">
+                  <span>Core Skills Matched</span>
+                  <strong id="kpiReqMatch">-</strong>
+                </div>
+                <div class="kpi-box">
+                  <span>Skills Detected</span>
+                  <strong id="kpiTotalSkills">-</strong>
+                </div>
+                <div class="kpi-box">
+                  <span>Experience Level</span>
+                  <strong id="kpiExpLevel">-</strong>
+                </div>
+                <div class="kpi-box">
+                  <span>Document Stats</span>
+                  <strong id="kpiWordCount">-</strong>
+                </div>
+              </div>
+
+              <div class="breakdown-bars">
+                <div>
+                  <div class="bar-item-head">
+                    <span>Required Skills Match (50%)</span>
+                    <span id="valReqSkills">0%</span>
+                  </div>
+                  <div class="bar-track"><div id="barReqSkills" class="bar-fill"></div></div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>TF-IDF Semantic Match (25%)</span>
+                    <span id="valSemantic">0%</span>
+                  </div>
+                  <div class="bar-track"><div id="barSemantic" class="bar-fill"></div></div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>Bonus Skills Match (15%)</span>
+                    <span id="valPrefSkills">0%</span>
+                  </div>
+                  <div class="bar-track"><div id="barPrefSkills" class="bar-fill"></div></div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>Resume Completeness (10%)</span>
+                    <span id="valCompleteness">0%</span>
+                  </div>
+                  <div class="bar-track"><div id="barCompleteness" class="bar-fill"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Tabs -->
+          <div class="dash-tabs" role="tablist">
+            <button type="button" class="dash-tab active" data-tab="overview">Skills, Education &amp; Suggestions</button>
+            <button type="button" class="dash-tab" data-tab="categories">Skills by Category</button>
+            <button type="button" class="dash-tab" data-tab="preview">Extracted PDF Text</button>
+          </div>
+
+          <!-- Tab 1: Overview -->
+          <div class="dash-tab-panel" data-panel="overview">
+            <div class="dash-content-grid">
+              <!-- Skill Match & Missing Skills -->
+              <div class="panel-card">
+                <h3>Skill Gap Analysis</h3>
+                <div class="pill-group-title">Matched Core Skills</div>
+                <div id="matchedRequiredPills" class="pill-list"></div>
+
+                <div class="pill-group-title">Missing Core Skills</div>
+                <div id="missingRequiredPills" class="pill-list"></div>
+
+                <div class="pill-group-title">Matched Bonus Skills</div>
+                <div id="matchedPreferredPills" class="pill-list"></div>
+
+                <div class="pill-group-title">Recommended Bonus Skills</div>
+                <div id="missingPreferredPills" class="pill-list"></div>
+              </div>
+
+              <!-- Improvement Suggestions -->
+              <div class="panel-card">
+                <h3>Resume Improvement Suggestions</h3>
+                <div id="suggestionsList" class="suggestions-list"></div>
+              </div>
+
+              <!-- Education & Profile Signals -->
+              <div class="panel-card">
+                <h3>Education &amp; Profile Signals</h3>
+                <ul id="educationList" class="info-list"></ul>
+                <div class="pill-group-title" style="margin-top:16px;">ATS &amp; Contact Checklist</div>
+                <div id="contactSignals" class="contact-grid"></div>
+              </div>
+
+              <!-- Experience, Projects & Certifications -->
+              <div class="panel-card">
+                <h3>Experience, Projects &amp; Certifications</h3>
+                <ul id="experienceList" class="info-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Skills by Category -->
+          <div class="dash-tab-panel hidden" data-panel="categories">
+            <div class="panel-card">
+              <h3>All Detected Technical Skills by Category</h3>
+              <div id="skillsByCategory"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Extracted PDF Text -->
+          <div class="dash-tab-panel hidden" data-panel="preview">
+            <div class="panel-card">
+              <h3>Extracted PDF Text Preview</h3>
+              <div id="extractedPreviewBox" class="preview-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Demo Resumes -->
+    <section id="samples" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Exhibition Sample Resumes</h2>
+          <p>
+            Test the analyzer in one click with built-in sample candidates, or download real sample PDFs to demonstrate live drag-and-drop uploading.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          {% for demo in demos %}
+          <article class="demo-card">
+            <div>
+              <span class="demo-badge">{{ demo.badge }}</span>
+              <h3>{{ demo.label }}</h3>
+              <p>Target Role: <strong>{{ demo.role }}</strong></p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-demo-id="{{ demo.id }}">
+                Run Instant Demo
+              </button>
+              <a href="/api/sample-pdf/{{ demo.id }}" class="btn btn-outline btn-sm">
+                Download PDF
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>How the AI Analyzer Works</h2>
+          <p>A transparent 4-stage Python NLP pipeline designed for fast, explainable resume evaluation.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>PDF Text Extraction</h3>
+            <p>Reads multi-page PDF resumes safely with <code>pypdf</code>, validates text layers, and normalizes layout lines.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>NLP Entity &amp; Skill Parsing</h3>
+            <p>Matches 50+ technical skills with alias recognition alongside Education, Experience, Projects, and Contact links.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>TF-IDF Cosine Scoring</h3>
+            <p>Calculates weighted skill coverage plus TF-IDF Cosine Similarity against your selected job role or custom JD.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Actionable Dashboard</h3>
+            <p>Displays match breakdown, missing skills, ATS checklist, and prioritized suggestions ready to export or print.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Roles Explorer -->
+    <section id="roles" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Supported Job Role Benchmarks</h2>
+          <p>Click any role card to pre-select it in the Resume Analyzer.</p>
+        </div>
+
+        <div class="roles-grid">
+          {% for role_name, info in roles.items() %}
+          <article class="role-card">
+            <div>
+              <div class="role-card-cat">{{ info.category }}</div>
+              <h3>{{ info.title }}</h3>
+              <p>{{ info.summary }}</p>
+            </div>
+            <div>
+              <div class="role-preview-pills" style="margin-bottom:14px;">
+                {% for sk in info.required_skills[:5] %}
+                <span class="mini-pill">{{ sk }}</span>
+                {% endfor %}
+              </div>
+              <button type="button" class="btn btn-soft btn-sm btn-block" data-select-role="{{ role_name }}">
+                Select {{ info.title }}
+              </button>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ResumeIQ — AI Resume Analyzer</strong> • Built with HTML, CSS, JavaScript &amp; Python Flask
+      </div>
+      <div>College Project Exhibition Ready</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.APP_ROLES = {{ roles | tojson }};
+    window.INITIAL_ANALYSIS = null;
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

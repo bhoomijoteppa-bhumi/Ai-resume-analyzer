@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2508 >>
+stream
+BT
+/F2 11 Tf 1 0 0 1 48 752 Tm (ANANYA IYER) Tj
+/F1 10 Tf 1 0 0 1 48 737.5 Tm (AI & Machine Learning Engineer | Chennai, India) Tj
+/F1 10 Tf 1 0 0 1 48 723.0 Tm (Email: ananya.iyer@example.com | Phone: +91 98400 67890) Tj
+/F1 10 Tf 1 0 0 1 48 708.5 Tm (GitHub: github.com/ananyaiyer | LinkedIn: linkedin.com/in/ananyaiyer) Tj
+/F2 11 Tf 1 0 0 1 48 679.5 Tm (OBJECTIVE) Tj
+/F1 10 Tf 1 0 0 1 48 665.0 Tm (Aspiring AI/ML Engineer experienced in Machine Learning, Data Science, NLP pipelines) Tj
+/F1 10 Tf 1 0 0 1 48 650.5 Tm (using spaCy and Scikit-Learn, and deploying end-to-end model APIs with Flask.) Tj
+/F2 11 Tf 1 0 0 1 48 621.5 Tm (TECHNICAL SKILLS) Tj
+/F1 10 Tf 1 0 0 1 48 607.0 Tm (AI & NLP: Machine Learning, Data Science, Deep Learning, NLP, spaCy, Scikit-Learn,) Tj
+/F1 10 Tf 1 0 0 1 48 592.5 Tm (PyTorch, TF-IDF, Statistics) Tj
+/F1 10 Tf 1 0 0 1 48 578.0 Tm (Data Stack: Python, Pandas, NumPy, Matplotlib, Jupyter Notebook, SQL) Tj
+/F1 10 Tf 1 0 0 1 48 563.5 Tm (Deployment & Tools: Flask, Docker, Git, GitHub) Tj
+/F2 11 Tf 1 0 0 1 48 534.5 Tm (EDUCATION) Tj
+/F1 10 Tf 1 0 0 1 48 520.0 Tm (Bachelor of Engineering \(B.E.\) in Artificial Intelligence & Data Science) Tj
+/F1 10 Tf 1 0 0 1 48 505.5 Tm (Anna University | 2022 - 2026 | CGPA: 9.0 / 10) Tj
+/F2 11 Tf 1 0 0 1 48 476.5 Tm (EXPERIENCE) Tj
+/F1 10 Tf 1 0 0 1 48 462.0 Tm (ML Research Intern - NeuroSpark Labs \(May 2025 - Aug 2025\)) Tj
+/F1 10 Tf 1 0 0 1 48 447.5 Tm (- Trained and evaluated text classification models using spaCy, Scikit-Learn, and) Tj
+/F1 10 Tf 1 0 0 1 48 433.0 Tm (PyTorch on 80,000+ labeled articles, improving F1-score by 14%.) Tj
+/F1 10 Tf 1 0 0 1 48 418.5 Tm (- Deployed a REST inference service using Flask and Docker for internal testing.) Tj
+/F2 11 Tf 1 0 0 1 48 389.5 Tm (PROJECTS) Tj
+/F1 10 Tf 1 0 0 1 48 375.0 Tm (1. Resume Skill Matcher & Ranking Engine \(Python, spaCy, NLP, Scikit-Learn, Flask\)) Tj
+/F1 10 Tf 1 0 0 1 48 360.5 Tm (- Built a TF-IDF cosine similarity pipeline to compare candidate resumes with job) Tj
+/F1 10 Tf 1 0 0 1 48 346.0 Tm (descriptions.) Tj
+/F1 10 Tf 1 0 0 1 48 331.5 Tm (2. Customer Churn Prediction System \(Python, Data Science, Pandas, NumPy, Scikit-Learn\)) Tj
+/F1 10 Tf 1 0 0 1 48 317.0 Tm (- Engineered features and compared Random Forest and Logistic Regression models) Tj
+/F1 10 Tf 1 0 0 1 48 302.5 Tm (achieving 89% ROC-AUC.) Tj
+/F2 11 Tf 1 0 0 1 48 273.5 Tm (CERTIFICATIONS) Tj
+/F1 10 Tf 1 0 0 1 48 259.0 Tm (- DeepLearning.AI Machine Learning Specialization \(2025\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2956
+%%EOF
